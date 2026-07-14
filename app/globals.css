@@ -1,26 +1,159 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-brand-green: #14532D;
+  --color-brand-gold: #F59E0B;
+  --color-brand-beige: #FFF8EC;
+  --color-brand-dark: #111827;
+  --color-brand-white: #FFFFFF;
+  
+  --font-heading: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  
+  --animate-fade-in: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-up: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-pulse-slow: pulse-slow 3s ease-in-out infinite;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.4; }
   }
 }
 
+:root {
+  --background: #FFF8EC; /* Warm Beige by default */
+  --foreground: #111827; /* Dark text */
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(20, 83, 45, 0.1);
+}
+
+.dark-mode {
+  --background: #111827; /* Dark background */
+  --foreground: #FFF8EC; /* Warm Beige text */
+  --card-bg: rgba(17, 24, 39, 0.7);
+  --card-border: rgba(245, 158, 11, 0.15);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow-x: hidden;
+}
+
+/* Custom scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(to right, #14532D, #F59E0B);
+  transform-origin: 0%;
+  z-index: 100;
+}
+
+/* Glassmorphism primitives */
+.glass-effect {
+  background: rgba(255, 248, 236, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(20, 83, 45, 0.08);
+}
+
+.dark-mode .glass-effect {
+  background: rgba(17, 24, 39, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 158, 11, 0.1);
+}
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+  border-color: #F59E0B;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #14532D;
+  border-radius: 5px;
+  border: 2px solid var(--background);
+}
+
+.dark-mode ::-webkit-scrollbar-thumb {
+  background: #F59E0B;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1e7d44;
+}
+
+.dark-mode ::-webkit-scrollbar-thumb:hover {
+  background: #d97706;
+}
+
+/* Pinterest style masonry */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-gap: 20px;
+  grid-auto-rows: 10px;
+}
+
+.masonry-item {
+  grid-row-end: span 20; /* Default */
+}
+
+.masonry-item-short {
+  grid-row-end: span 18;
+}
+
+.masonry-item-tall {
+  grid-row-end: span 26;
+}
+
+.masonry-item-medium {
+  grid-row-end: span 22;
+}
+
+/* Honeycomb grid simulation */
+.honeycomb-svg {
+  fill: #FFF8EC;
+  stroke: rgba(245, 158, 11, 0.2);
+}
+
+.dark-mode .honeycomb-svg {
+  fill: #111827;
+  stroke: rgba(245, 158, 11, 0.1);
 }
